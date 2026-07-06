@@ -78,30 +78,41 @@ namespace Rhetos
 
         private static void FixHangfireReflectionTypeLoadException()
         {
-            // HACK: This workaround is a hack to avoid issues with combination of Hangfire.SqlServer v1.8.7, .NET 8, and System.Data.SqlClient v4.8.6.
-            // Hangfire.BackgroundJob.Enqueue throws an internal exception: System.Reflection.ReflectionTypeLoadException: 'Unable to load one or more of the requested types. Could not load type 'SqlGuidCaster' from assembly 'System.Data.SqlClient, Version=4.6.1.6, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' because it contains an object field at offset 0 that is incorrectly aligned or overlapped by a non-object field.'
-            // The exception is later caught and ignored in Hangfire code, but the indented feature is not used () witch hinders performance,
-            // and unceasing runtime exceptions make debugging more complicated.
-            // With this fix, the exception may still happen occasionally (not due to Hangfire), but less often.
+            // HACK: Works around a System.Reflection.ReflectionTypeLoadException thrown deep inside Hangfire.SqlServer
+            // when it discovers its batching SqlCommandSet type via Assembly.GetTypes(): "Could not load type 'SqlGuidCaster'
+            // from assembly 'System.Data.SqlClient' because it contains an object field at offset 0 that is incorrectly aligned
+            // or overlapped by a non-object field." The broken type comes from a .NET 8 runtime change in System.Data.SqlClient,
+            // which is in servicing mode and will not be fixed. Hangfire catches and ignores the exception, but then falls back
+            // to non-batched commands (slower), and the recurring runtime exception makes debugging noisier. Pre-seeding
+            // Hangfire's per-assembly type cache with the SqlCommandSet type lets Hangfire skip the failing type scan.
+            //
+            // This is provider-agnostic: it only matters for hosts using the EF6 provider (Rhetos.MsSqlEf6 -> System.Data.SqlClient).
+            // Hosts on the EF Core provider (Rhetos.MsSql -> Microsoft.Data.SqlClient 5.2.0+) do not hit the issue, because that
+            // provider no longer contains the broken type, so this method no-ops there.
 
-            // TODO: Remove this method when the issue is corrected in Hangfire or .NET 8 or System.Data.SqlClient, or when System.Data.SqlClient is no longer used.
+            // TODO: Remove this method once Hangfire.SqlServer no longer scans System.Data.SqlClient types, or once
+            // System.Data.SqlClient is no longer used by any supported Rhetos database provider.
 
-            Assembly hangfireAssembly = typeof(Hangfire.SqlServer.IPersistentJobQueue).Assembly;
-            Type hangfireSqlCommandSet = hangfireAssembly.GetType("Hangfire.SqlServer.SqlCommandSet");
-            FieldInfo hangfireSqlCommandSetTypeField = hangfireSqlCommandSet.GetField("SqlCommandSetType", BindingFlags.Static | BindingFlags.NonPublic);
-            object hangfireSqlCommandSetTypeObject = hangfireSqlCommandSetTypeField.GetValue(null);
-            var hangfireSqlCommandSetType = hangfireSqlCommandSetTypeObject as System.Collections.Concurrent.ConcurrentDictionary<Assembly, Type>;
-            if (hangfireSqlCommandSetType == null)
-                throw new InvalidOperationException($"Unexpected version of Hangfire. Check if this hack is needed in the new version. Maybe the method {nameof(FixHangfireReflectionTypeLoadException)} can now be removed.");
+            // Resolve System.Data.SqlClient by name to avoid a compile-time reference, keeping this library database-provider-agnostic.
+            Type sqlConnectionType = Type.GetType("System.Data.SqlClient.SqlConnection, System.Data.SqlClient", throwOnError: false);
+            if (sqlConnectionType == null)
+                return; // Host does not use System.Data.SqlClient (e.g. EF Core provider with Microsoft.Data.SqlClient); the issue does not exist there.
+            Assembly sqlClientAssembly = sqlConnectionType.Assembly;
 
-#pragma warning disable CS0618 // Type or member is obsolete
-            Assembly sqlClientAssembly = typeof(System.Data.SqlClient.SqlConnection).Assembly;
-#pragma warning restore CS0618 // Type or member is obsolete
             Type sqlClientSqlCommandSet = sqlClientAssembly.GetType("System.Data.SqlClient.SqlCommandSet");
             if (sqlClientSqlCommandSet == null)
-                throw new InvalidOperationException($"Unexpected version of System.Data.SqlClient. Check if this hack is needed in the new version. Maybe the method {nameof(FixHangfireReflectionTypeLoadException)} can now be removed.");
+                return; // Unexpected System.Data.SqlClient without the expected internal type; nothing to pre-seed.
 
-            hangfireSqlCommandSetType.TryAdd(sqlClientAssembly, sqlClientSqlCommandSet);
+            // Hangfire's static per-assembly cache of the resolved SqlCommandSet type. Internal names must stay as strings.
+            Assembly hangfireAssembly = typeof(Hangfire.SqlServer.IPersistentJobQueue).Assembly;
+            Type hangfireSqlCommandSet = hangfireAssembly.GetType("Hangfire.SqlServer.SqlCommandSet");
+            FieldInfo hangfireSqlCommandSetTypeField = hangfireSqlCommandSet?.GetField("SqlCommandSetType", BindingFlags.Static | BindingFlags.NonPublic);
+            var hangfireTypeCache = hangfireSqlCommandSetTypeField?.GetValue(null) as System.Collections.Concurrent.ConcurrentDictionary<Assembly, Type>;
+            if (hangfireTypeCache == null)
+                return; // Unexpected Hangfire internals. The batching is only a performance optimization (Hangfire falls back to
+                        // non-batched commands), and the dependency is a floor (>=1.8.21), so never crash consumer app startup over it.
+
+            hangfireTypeCache.TryAdd(sqlClientAssembly, sqlClientSqlCommandSet);
         }
 
         private static void AddComponentsForHangfireDashboard(RhetosServiceCollectionBuilder builder)
