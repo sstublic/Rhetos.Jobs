@@ -9,7 +9,7 @@ using System.ComponentModel.Composition;
 namespace TestApp.Multitenancy
 {
     [Export(typeof(Module))]
-    public class MultiTenantAutofacModule : Module
+    internal sealed class MultiTenantAutofacModule : Module
     {
         public static IReadOnlyList<(string TenantName, string ConnectionString)> AllTenants { get; set; } =
         [

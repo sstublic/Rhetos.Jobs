@@ -20,12 +20,14 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rhetos.Jobs.Hangfire;
 using Rhetos.TestCommon;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Rhetos.Jobs.Test
 {
     [TestClass]
-	public class RecurringJobsTest
+	[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated by the MSTest framework.")]
+	internal sealed class RecurringJobsTest
 	{
 		[TestMethod]
 		public void JobsFromConfiguration()

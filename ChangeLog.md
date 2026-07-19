@@ -1,5 +1,14 @@
 # Rhetos.Jobs Release notes
 
+## 6.1.1 (TO BE RELEASED)
+
+**Breaking changes:**
+
+* Update to .NET 10 and Rhetos 6.1.
+* Removed the database provider dependency (Rhetos.MsSqlEf6) from Rhetos.Jobs.Hangfire;
+  the package is now database-provider-agnostic. Host applications must reference
+  their own Rhetos database provider package.
+
 ## 6.0.0 (2025-09-03)
 
 * Update to .NET 8 and Rhetos 6.

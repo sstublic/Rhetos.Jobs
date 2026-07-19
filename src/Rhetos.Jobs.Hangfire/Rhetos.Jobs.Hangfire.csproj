@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
@@ -9,8 +9,8 @@
     <PackageReference Include="HangFire.Autofac" Version="2.7.0" />
     <PackageReference Include="Hangfire.Core" Version="1.8.21" />
     <PackageReference Include="Hangfire.SqlServer" Version="1.8.21" />
-    <PackageReference Include="Rhetos" Version="6.0.0" />
-    <PackageReference Include="Rhetos.CommonConcepts" Version="6.0.0" />
+    <PackageReference Include="Rhetos" Version="6.1.1-dev2607191224b04eb1" />
+    <PackageReference Include="Rhetos.CommonConcepts" Version="6.1.1-dev2607191224b04eb1" />
   </ItemGroup>
 
   <ItemGroup>

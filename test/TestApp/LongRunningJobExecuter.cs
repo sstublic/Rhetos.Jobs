@@ -19,11 +19,13 @@
 
 using Rhetos.Jobs;
 using Rhetos.Logging;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 
 namespace TestApp
 {
-    public class LongRunningJobExecuter : IJobExecuter<int>
+    [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated by Autofac when executing background jobs, see the registration in Startup.")]
+    internal sealed class LongRunningJobExecuter : IJobExecuter<int>
     {
         private readonly ILogger _logger;
 #pragma warning disable CA1805 // Do not initialize unnecessarily. The values are explicitly set to emphasize the initial values.

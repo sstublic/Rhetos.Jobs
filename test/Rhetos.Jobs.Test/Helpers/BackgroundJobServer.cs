@@ -24,7 +24,7 @@ using Rhetos.Jobs.Hangfire;
 namespace Rhetos.Jobs.Test
 {
     [TestClass]
-    public static class BackgroundJobServer
+    internal static class BackgroundJobServer
     {
         ///// <summary>
         ///// In a standard application, Hangfire job server is started in Startup.Configure methods by calling app.UseRhetosHangfireServer().

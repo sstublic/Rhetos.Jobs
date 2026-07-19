@@ -19,18 +19,22 @@
 
 using Autofac;
 using Common;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Rhetos.Jobs.Hangfire;
 using Rhetos.Logging;
 using Rhetos.Security;
 using Rhetos.Utilities;
 using System;
 
+// The test classes are internal (see CA1515), so MSTest needs to be configured to discover internal types.
+[assembly: DiscoverInternals]
+
 namespace Rhetos.Jobs.Test
 {
     /// <summary>
     /// Helper class for unit tests.
     /// </summary>
-    public static class TestScope
+    internal static class TestScope
     {
         /// <summary>
         /// Creates a thread-safe lifetime scope DI container (service provider)
@@ -46,7 +50,7 @@ namespace Rhetos.Jobs.Test
         /// Reusing a single shared static DI container between tests, to reduce initialization time for each test.
         /// Each test should create a child scope with <see cref="TestScope.Create"/> method to start a 'using' block.
         /// </summary>
-        public static readonly RhetosHost RhetosHost = RhetosHost.CreateFrom(@"..\..\..\..\TestApp\bin\Debug\net8.0\TestApp.dll",
+        public static readonly RhetosHost RhetosHost = RhetosHost.CreateFrom(@"..\..\..\..\TestApp\bin\Debug\net10.0\TestApp.dll",
             hostBuilder => hostBuilder.ConfigureContainer(containerBuilder =>
             {
                 containerBuilder.RegisterType<ProcessUserInfo>().As<IUserInfo>();

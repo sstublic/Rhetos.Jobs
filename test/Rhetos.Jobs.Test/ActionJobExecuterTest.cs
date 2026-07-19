@@ -24,12 +24,14 @@ using Rhetos.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Rhetos.Jobs.Test
 {
     [TestClass]
-	public class ActionJobExecuterTest
+	[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated by the MSTest framework.")]
+	internal sealed class ActionJobExecuterTest
 	{
 		[TestMethod]
 		public void OptimizeDuplicates()

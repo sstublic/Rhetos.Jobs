@@ -31,7 +31,7 @@ namespace Rhetos.Jobs.Test
     /// <summary>
     /// Helper methods for testing Hangfire jobs.
     /// </summary>
-    public static class RhetosHangfireHelper
+    internal static class RhetosHangfireHelper
 	{
         public static readonly IUserInfo JobsCreatedByUser = new TestUserInfo("TestJobsUser", "TestJobsMachine");
         public static readonly IUserInfo JobsCreatedByAnonymous = new TestUserInfo("", "TestJobsMachine", isUserRecognized: false);

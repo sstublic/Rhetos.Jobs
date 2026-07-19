@@ -29,11 +29,13 @@ using Rhetos;
 using Rhetos.Jobs.Hangfire;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace TestApp
 {
-    public class Startup
+    [SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated by ASP.NET Core hosting, see UseStartup<Startup>() in Program.")]
+    internal sealed class Startup
     {
         public Startup(IConfiguration configuration)
         {
@@ -75,7 +77,7 @@ namespace TestApp
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public static void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {

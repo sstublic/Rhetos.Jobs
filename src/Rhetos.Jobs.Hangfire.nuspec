@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2011/08/nuspec.xsd">
   <metadata>
     <id>Rhetos.Jobs.Hangfire</id>
-    <version>6.1.0-dev</version>
+    <version>6.1.1-dev</version>
     <authors>Omega software</authors>
     <owners>Omega software</owners>
     <license type="expression">AGPL-3.0-only</license>
@@ -12,10 +12,10 @@
     <copyright>Copyright Omega software 2019</copyright>
     <tags>Rhetos plugin</tags>
     <dependencies>
-      <group targetFramework="net8.0">
-        <dependency id="Rhetos" version="6.0.0" />
-        <dependency id="Rhetos.CommonConcepts" version="6.0.0" />
-        <dependency id="Rhetos.Jobs.Abstractions" version="6.1.0-dev" />
+      <group targetFramework="net10.0">
+        <dependency id="Rhetos" version="6.1.1-dev2607191224b04eb1" />
+        <dependency id="Rhetos.CommonConcepts" version="6.1.1-dev2607191224b04eb1" />
+        <dependency id="Rhetos.Jobs.Abstractions" version="6.1.1-dev" />
         <dependency id="Hangfire.AspNetCore" version="1.8.21" />
         <dependency id="HangFire.Autofac" version="2.7.0" />
         <dependency id="Hangfire.Core" version="1.8.21" />
@@ -27,8 +27,8 @@
     <file src="..\Readme.md" target="docs" />
     <file src="Rhetos.Jobs.Hangfire\DslScripts\**\*" target="DslScripts" />
     <file src="Rhetos.Jobs.Hangfire\DataMigration\**\*" target="DataMigration" />
-    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net8.0\Rhetos.Jobs.Hangfire.dll" target="lib\net8.0" />
-    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net8.0\Rhetos.Jobs.Hangfire.pdb" target="lib\net8.0" />
-    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net8.0\Rhetos.Jobs.Hangfire.xml" target="lib\net8.0" />
+    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net10.0\Rhetos.Jobs.Hangfire.dll" target="lib\net10.0" />
+    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net10.0\Rhetos.Jobs.Hangfire.pdb" target="lib\net10.0" />
+    <file src="Rhetos.Jobs.Hangfire\bin\Debug\net10.0\Rhetos.Jobs.Hangfire.xml" target="lib\net10.0" />
   </files>
 </package>

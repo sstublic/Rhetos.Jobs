@@ -18,13 +18,15 @@
 */
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using RhetosJobs;
 
 namespace Rhetos.Jobs.Test
 {
 	[TestClass]
-	public class UnitTest1
+	[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes", Justification = "Instantiated by the MSTest framework.")]
+	internal sealed class UnitTest1
 	{
 		[TestMethod]
 		public void Happy()

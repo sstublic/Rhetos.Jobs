@@ -1,26 +1,26 @@
 <Query Kind="Program">
-  <Reference Relative="..\bin\Debug\net8.0\TestApp.dll">..\bin\Debug\net8.0\TestApp.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\TestApp.deps.json">..\bin\Debug\net8.0\TestApp.deps.json</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\TestApp.runtimeconfig.json">..\bin\Debug\net8.0\TestApp.runtimeconfig.json</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.Jobs.Abstractions.dll">..\bin\Debug\net8.0\Rhetos.Jobs.Abstractions.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.Jobs.Hangfire.dll">..\bin\Debug\net8.0\Rhetos.Jobs.Hangfire.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\EntityFramework.dll">..\bin\Debug\net8.0\EntityFramework.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\EntityFramework.SqlServer.dll">..\bin\Debug\net8.0\EntityFramework.SqlServer.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll">..\bin\Debug\net8.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Autofac.dll">..\bin\Debug\net8.0\Autofac.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll">..\bin\Debug\net8.0\Microsoft.CodeAnalysis.CSharp.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll">..\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Microsoft.Extensions.Localization.Abstractions.dll">..\bin\Debug\net8.0\Microsoft.Extensions.Localization.Abstractions.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Newtonsoft.Json.dll">..\bin\Debug\net8.0\Newtonsoft.Json.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\NLog.dll">..\bin\Debug\net8.0\NLog.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.CommonConcepts.dll">..\bin\Debug\net8.0\Rhetos.CommonConcepts.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.Core.dll">..\bin\Debug\net8.0\Rhetos.Core.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.Core.DslParser.dll">..\bin\Debug\net8.0\Rhetos.Core.DslParser.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\Rhetos.Core.Integration.dll">..\bin\Debug\net8.0\Rhetos.Core.Integration.dll</Reference>
-  <Reference Relative="..\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll">..\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll</Reference>
-  <Reference>..\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll</Reference>
-  <Reference>..\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.Messages.dll</Reference>
-  <Reference>..\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Runtime.Caching.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\TestApp.dll">..\bin\Debug\net10.0\TestApp.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\TestApp.deps.json">..\bin\Debug\net10.0\TestApp.deps.json</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\TestApp.runtimeconfig.json">..\bin\Debug\net10.0\TestApp.runtimeconfig.json</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.Jobs.Abstractions.dll">..\bin\Debug\net10.0\Rhetos.Jobs.Abstractions.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.Jobs.Hangfire.dll">..\bin\Debug\net10.0\Rhetos.Jobs.Hangfire.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\EntityFramework.dll">..\bin\Debug\net10.0\EntityFramework.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\EntityFramework.SqlServer.dll">..\bin\Debug\net10.0\EntityFramework.SqlServer.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll">..\bin\Debug\net10.0\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Autofac.dll">..\bin\Debug\net10.0\Autofac.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll">..\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll">..\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Microsoft.Extensions.Localization.Abstractions.dll">..\bin\Debug\net10.0\Microsoft.Extensions.Localization.Abstractions.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Newtonsoft.Json.dll">..\bin\Debug\net10.0\Newtonsoft.Json.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\NLog.dll">..\bin\Debug\net10.0\NLog.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.CommonConcepts.dll">..\bin\Debug\net10.0\Rhetos.CommonConcepts.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.Core.dll">..\bin\Debug\net10.0\Rhetos.Core.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.Core.DslParser.dll">..\bin\Debug\net10.0\Rhetos.Core.DslParser.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\Rhetos.Core.Integration.dll">..\bin\Debug\net10.0\Rhetos.Core.Integration.dll</Reference>
+  <Reference Relative="..\bin\Debug\net10.0\runtimes\win-x64\native\sni.dll">..\bin\Debug\net10.0\runtimes\win-x64\native\sni.dll</Reference>
+  <Reference>..\runtimes\win\lib\net10.0\System.Diagnostics.EventLog.dll</Reference>
+  <Reference>..\runtimes\win\lib\net10.0\System.Diagnostics.EventLog.Messages.dll</Reference>
+  <Reference>..\bin\Debug\net10.0\runtimes\win\lib\net10.0\System.Runtime.Caching.dll</Reference>
   <Namespace>Autofac</Namespace>
   <Namespace>Rhetos</Namespace>
   <Namespace>Rhetos.Configuration.Autofac</Namespace>
@@ -49,7 +49,7 @@ void Main()
 {
 	var stopwatch = new Stopwatch();
 	ConsoleLogger.MinLevel = EventType.Trace; // Use EventType.Trace for more detailed log.
-	string rhetosAppPath = Path.Combine(Path.GetDirectoryName(Util.CurrentQueryPath), @"..\bin\debug\net8.0\TestApp.dll");
+	string rhetosAppPath = Path.Combine(Path.GetDirectoryName(Util.CurrentQueryPath), @"..\bin\debug\net10.0\TestApp.dll");
 	bool test1 = true; // Restart the LINQPad process when changing this value.
 	using (var rhetosHost = RhetosHost.CreateFrom(rhetosAppPath, ConfigureRhetosHost))
 	{
